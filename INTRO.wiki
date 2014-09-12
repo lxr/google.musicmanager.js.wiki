@@ -1,30 +1,6 @@
-#summary Wiki notation and conventions
+#summary API landing page
 
 This wiki serves as the API reference for the `google-musicmanager.js` library.
-Due to the deficiencies of the wiki markup, the wiki uses a few conventions that
-may appear unintuitive at first.
-
-Class and namespace members are separated from the class name with a hash sign;
-when the class or namespace name can be inferred from the context, a single
-leading hash is used. Though !JavaScript uses the period as the namespacing
-operator, this convention translates naturally to fragment identifiers^1^.
-
-Built-in !JavaScript objects that the documentation references are not linked
-directly to the MDN reference^2^; instead, the relevant links are collected on a
-separate [window] page. This lets me refer to e.g. the `File` object in wiki
-source with the reasonably human-readable
-{{{
-[window#File]
-}}}
-instead of the much more verbose
-{{{
-[https://developer.mozilla.org/en-US/docs/Web/API/File File]
-}}}
-
-Function signatures are only given in the sidebar. This spares me from having to
-come up with a semantically appropriate and properly-rendering convention for
-documenting function signatures below function headings.
-
-= References =
- #1 http://en.wikipedia.org/wiki/Fragment_identifier
- #2 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference
+The library exports one global symbol, `gmusicmanager`, which is a namespace
+containing two public members: [Client] and [protocol]. Use the sidebar on the
+left to navigate the API.
