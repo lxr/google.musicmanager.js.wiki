@@ -1,0 +1,20 @@
+#summary Table of contents
+
+  * *[INTRO google-musicmanager.js API Reference]*
+  * gmusicmanager
+    * [Client]
+      * [Client#constructor         #constructor(id, token)]
+      * [Client#register            #register(name)]
+      * [Client#upload              #upload(files)]
+    * [Operation]
+      * [Operation#off              #off(event, listener)]
+      * [Operation#on               #on(event, listener)]
+      * [Operation#start            #start()]
+    * [protocol]
+      * [protocol#getDownloadLink   #getDownloadLink(token, id, serverId, callback)]
+      * [protocol#getTracksToExport #getTracksToExport(token, id, type, [contToken,] callback)]
+      * [protocol#getUploadSession  #getUploadSession(token, id, clientId, serverId, bitrate, callback)]
+      * [protocol#readMetadata      #readMetadata(file, callback)]
+      * [protocol#upAuth            #upAuth(token, id, name, callback)]
+      * [protocol#uploadMetadatas   #uploadMetadatas(token, id, metadatas, callback)]
+      * [protocol#uploadSamples     #uploadSamples(token, id, samples, callback)]
