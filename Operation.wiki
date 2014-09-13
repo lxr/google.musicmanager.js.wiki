@@ -29,17 +29,17 @@ only useful if the error is transient in nature and/or can be fixed by
 manipulating the operation's private namespace, e.g. by replacing an invalid
 `token`.
 
-= off [#: (event, listener)] =
+= off [method (event, listener)] =
 
 Removes the first instance, if any, of the function `listener` from the
 listeners for the named `event`. Returns the [Operation] instance.
 
-= on [#: (event, listener)] =
+= on [method (event, listener)] =
 
 Adds the function `listener` to the list of listeners for the named `event`.
 Returns the [Operation] instance.
 
-= start [#: ()] =
+= start [method ()] =
 
 Starts the operation. Calling `start` twice for the same [Operation] instance is
 undefined behavior.

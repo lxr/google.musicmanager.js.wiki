@@ -6,7 +6,7 @@ documentation for how the return value is to be used. The operations use certain
 functions of the lower-level [protocol] namespace internally; see their
 documentation for possible `error` event values.
 
-= constructor [#: (id, token)] =
+= constructor [method (id, token)] =
 
 Returns a new [Client] instance.
 
@@ -22,12 +22,12 @@ properties of a [Client] instance. Though changing the `id` of a client is
 largely pointless, OAuth tokens have a lifetime of roughly an hour, so updating
 the `token` becomes necessary for long-lived instances.
 
-= register [#: (name)] =
+= register [method (name)] =
 
 Uses [protocol#upAuth] to register the client under the given `name`. This must
 be done before the [Client] can be used for anything else.
 
-= upload [#: (files)] =
+= upload [method (files)] =
 
 Uploads the given `files` to Google Play Music. `files` is a [window#Array] or
 array-like collection of [window#File] objects. Uses [protocol#readMetadata],

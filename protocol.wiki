@@ -26,7 +26,7 @@ the exception of [#readMetadata], all of the following functions take as
 their first two parameters an OAuth 2.0 `token` and an `id` string,
 respectively.
 
-= getDownloadLink [#: (token, id, serverId, callback)] =
+= getDownloadLink [method (token, id, serverId, callback)] =
 
 Returns a download URL for the song with the given `serverId`. This doesn't
 count towards the download limit given in the web interface.
@@ -37,7 +37,7 @@ and [window#XMLHttpRequest] defaults to sending all cookies for a domain.
 Clients with an ID string containing the character `@` have also been known to
 cause this request to fail.
 
-= getTracksToExport [#: (token, id, type, (contToken,) callback)] =
+= getTracksToExport [method (token, id, type, (contToken,) callback)] =
 
 Lists all songs in a user's Google Play Music library if `type === 1`, and only
 the purchased and promotional ones if `type === 2`. The return value is an
@@ -75,7 +75,7 @@ code between 2 and 5, signifying:
 The error definitions would seem to suggest that this request also tries to
 register the `id` if it is not already, but this has not been confirmed.
 
-= getUploadSession [#: (token, id, clientId, serverId, bitrate, callback)] =
+= getUploadSession [method (token, id, clientId, serverId, bitrate, callback)] =
 
 Requests an upload session for the given `clientId`-`serverId`-pair. The return
 value is an object of the following format:
@@ -101,7 +101,7 @@ are:
 404	the request was rejected
 }}}
 
-= readMetadata [#: (file, callback)] =
+= readMetadata [method (file, callback)] =
 
 Reads the metadata of the given `file`.
 
@@ -143,7 +143,7 @@ throwing an asynchronous (and thus uncatchable) exception.
 This function makes no remote procedure calls and can thus be invoked without
 an Internet connection.
 
-= upAuth [#: (token, id, name, callback)] =
+= upAuth [method (token, id, name, callback)] =
 
 Registers the client with the given `id` as a
 [https://play.google.com/music/listen#/settings Google Play Music device] under
@@ -164,7 +164,7 @@ of the following error codes:
 }}}
 `AUTH_ERROR` is returned when [#upAuth] is called with an invalid `token`.
 
-= uploadMetadatas [#: (token, id, metadatas, callback)] =
+= uploadMetadatas [method (token, id, metadatas, callback)] =
 
 Uploads an array `metadatas` of song metadata objects (as returned by
 [#readMetadata]) to Google servers. Returns an object of the following format:
@@ -206,7 +206,7 @@ the `client_id` property of a metadata object round-tripped, and
 10	REJECT_DRM_TRACK
 }}}
 
-= uploadSamples [#: (token, id, samples, callback)] =
+= uploadSamples [method (token, id, samples, callback)] =
 
 Uploads an array of song samples to the Google servers. `samples` is an array
 of objects having the following properties:
