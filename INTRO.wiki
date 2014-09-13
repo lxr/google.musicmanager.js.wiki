@@ -1,6 +1,0 @@
-#summary API landing page
-
-This wiki serves as the API reference for the `google-musicmanager.js` library.
-The library exports one global symbol, `gmusicmanager`, which is a namespace
-containing two public members: [Client] and [protocol]. Use the sidebar on the
-left to navigate the API.
