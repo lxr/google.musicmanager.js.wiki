@@ -1,6 +1,6 @@
 #summary Table of contents
 
-  * *[INTRO API Reference]*
+  * *API Reference*
   * gmusicmanager
     * [Client]
       * [Client#constructor]
