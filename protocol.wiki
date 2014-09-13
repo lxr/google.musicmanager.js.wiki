@@ -54,7 +54,7 @@ object of the following format:
 		"artist": string,
 		"track_number": number,
 		"track_size": number (in bytes)
-	}]
+	}, ...]
 }
 }}}
 
@@ -177,12 +177,12 @@ Uploads an array `metadatas` of song metadata objects (as returned by
 			"start_millis": number,
 			"duration_millis": number
 		}
-	}],
+	}, ...],
 	"track_sample_response": [{
 		"client_track_id": string,
 		"server_track_id": string,
 		"response_code": number
-	}]
+	}, ...]
 }
 }}}
 
