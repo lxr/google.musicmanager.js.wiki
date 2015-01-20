@@ -1,22 +1,22 @@
 #summary Operation class reference
 
-The [Operation] class encapsulates asynchronous operations that can communicate
+The [Operation] class represents asynchronous operations that can communicate
 intermediate results via _events_. Event listeners are (un)registered for an
-operation via the [#off] and [#on] methods, and the operation proper is started
-with the [#start] method. `google-musicmanager.js` does not actually expose this
-class, but it is documented here as the return values of the [Client] methods
-are of this type.
+operation via the ([#off]) [#on] method, and the operation proper is started
+with the [#start] method. `google-musicmanager.js` does not actually expose a
+constructor for this class, but it is documented here as the return values of
+the [Client] methods are of this type.
 
-Each [Operation] instance has a private namespace that is bound to the `this`
-context of its constituent functions and registered event listeners. By default,
-the namespace contains the array `events` of event listeners and the function
+Each [Operation] has a private namespace that is bound to the `this` context
+of its constituent functions and registered event listeners. By default, the
+namespace contains the array `events` of event listeners and the function
 `emit` for generating events. In `google-musicmanager.js`, this namespace
 additionally includes copies of the `id` and `token` fields of its creating
-[Client]. As these are hard copies, they should be changed manually for every
-live [Operation] instance whenever the corresponding values are changed for the
-[Client].
+[Client]. As these are hard copies, they need to be manually updated whenever
+the corresponding values change for the [Client].
 
-Every [Operation] instance recognizes at least the following two events:
+All [Operation]s in `google-musicmanager.js` can emit at least the following
+two events:
 
 * end(): *
 Emitted when the operation finishes successfully.
