@@ -143,6 +143,10 @@ throwing an asynchronous (and thus uncatchable) exception.
 This function makes no remote procedure calls and can thus be invoked without
 an Internet connection.
 
+In the official music manager, `client_id` is calculated as the MD5 hash of the
+input file sans its metadata. `google-musicmanager.js` uses instead the FNV-1a
+hash of the whole file.
+
 = upAuth [method (token, id, name, callback)] =
 
 Registers the client with the given `id` as a
@@ -206,6 +210,9 @@ the `client_id` property of a metadata object round-tripped, and
 9	REJECT_STORE_TRACK_BY_LABEL
 10	REJECT_DRM_TRACK
 }}}
+A valid `server_track_id` is returned only if `response_code === 2`. The most common
+error condition is `ALREADY_EXISTS`, which is returned if a file with the same
+`client_track_id` has been uploaded already.
 
 = uploadSamples [method (token, id, samples, callback)] =
 
