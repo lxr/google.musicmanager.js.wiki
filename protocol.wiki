@@ -160,9 +160,10 @@ of the following error codes:
 13	CLIENT_PLEASE_RETRY
 14	NOT_SUBSCRIBED
 15	INVALID_REQUEST
-16	AUTH_ERROR
+16	UPGRADE_MUSIC_MANAGER
 }}}
-`AUTH_ERROR` is returned when [#upAuth] is called with an invalid `token`.
+`UPGRADE_MUSIC_MANAGER` is returned when [#upAuth] is called with an invalid
+`token`.
 
 = uploadMetadatas [method (token, id, metadatas, callback)] =
 
