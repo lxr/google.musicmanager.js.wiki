@@ -22,12 +22,12 @@ two events:
 Emitted when the operation finishes successfully.
 
 * error(err, resume): *
-Emitted when the operation encounters an error. `err` is an (operation-specific)
-object representing the error. `resume` is a zero-argument function that can be
-used to restart the operation from the point where it failed; this is obviously
-only useful if the error is transient in nature and/or can be fixed by
-manipulating the operation's private namespace, e.g. by replacing an invalid
-`token`.
+Emitted when the operation encounters an error. `err` is an
+(operation-specific) object representing the error. `resume` is a
+zero-argument function that can be used to restart the operation from the
+point where it failed; this is obviously only useful if the error is transient
+in nature and/or can be fixed by manipulating the operation's private
+namespace, e.g. by replacing an invalid `token`.
 
 = off [method (event, listener)] =
 
@@ -41,5 +41,5 @@ Returns the [Operation] instance.
 
 = start [method ()] =
 
-Starts the operation. Calling `start` twice for the same [Operation] instance is
-undefined behavior.
+Starts the operation. Calling `start` twice for the same [Operation] instance
+is undefined behavior.

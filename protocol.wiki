@@ -1,22 +1,22 @@
 #summary protocol namespace reference
 
 The functions in the [protocol] namespace provide a low-level interface for
-managing one's Google Play Music library. All of the functions are asynchronous,
-returning their "return values" via their last parameter, a `callback` function.
-Following Node.js conventions, the callback takes as its first parameter an
-error argument, which will be `null` if the function finished successfully. When
-the error argument is not `null`, it is one of:
+managing one's Google Play Music library. All of the functions are
+asynchronous, returning their "return values" via their last parameter, a
+`callback` function. Following Node.js conventions, the callback takes as its
+first parameter an error argument, which will be `null` if the function
+finished successfully. When the error argument is not `null`, it is one of:
 
 * [window#XMLHttpRequest]: *
-Indicates that a remote procedure call in the function failed. See the `status`
-and `statusText` properties of the object to diagnose what went wrong.
-`statusText === 'Unauthorized'` and `statusText === 'Forbidden'` are
+Indicates that a remote procedure call in the function failed. See the
+`status` and `statusText` properties of the object to diagnose what went
+wrong. `statusText === 'Unauthorized'` and `statusText === 'Forbidden'` are
 particularly common errors, indicating an invalid OAuth 2.0 token and
 unregistered client, respectively.
 
 * [window#Error]: *
-Indicates that there was an error in parsing the response to a remote procedure
-call.
+Indicates that there was an error in parsing the response to a remote
+procedure call.
 
 * some function-specific value: *
 Indicates that the remote procedure call returned an error value.
@@ -32,16 +32,16 @@ Returns a download URL for the song with the given `serverId`. This doesn't
 count towards the download limit given in the web interface.
 
 Actually using this function in client-side code is bothersome, as sending the
-`sjsaid` cookie with the underlying request apparently causes it to be rejected,
-and [window#XMLHttpRequest] defaults to sending all cookies for a domain.
-Clients with an ID string containing the character `@` have also been known to
-cause this request to fail.
+`sjsaid` cookie with the underlying request apparently causes it to be
+rejected, and [window#XMLHttpRequest] defaults to sending all cookies for a
+domain. Clients with an ID string containing the character `@` have also been
+known to cause this request to fail.
 
 = getTracksToExport [method (token, id, type, (contToken,) callback)] =
 
-Lists all songs in a user's Google Play Music library if `type === 1`, and only
-the purchased and promotional ones if `type === 2`. The return value is an
-object of the following format:
+Lists all songs in a user's Google Play Music library if `type === 1`, and
+only the purchased and promotional ones if `type === 2`. The return value is
+an object of the following format:
 
 {{{
 {
@@ -77,8 +77,8 @@ register the `id` if it is not already, but this has not been confirmed.
 
 = getUploadSession [method (token, id, clientId, serverId, bitrate, callback)] =
 
-Requests an upload session for the given `clientId`-`serverId`-pair. The return
-value is an object of the following format:
+Requests an upload session for the given `clientId`-`serverId`-pair. The
+return value is an object of the following format:
 
 {{{
 {
@@ -87,8 +87,8 @@ value is an object of the following format:
 }
 }}}
 
-`clientId` is just the `clientId` parameter round-tripped, and `sessionUrl` is a
-URL to which a file may be uploaded with a HTTP PUT.
+`clientId` is just the `clientId` parameter round-tripped, and `sessionUrl` is
+a URL to which a file may be uploaded with a HTTP PUT.
 
 `bitrate` is the bitrate of the file in kbps; it may be 0 if unknown or
 irrelevant.
@@ -133,26 +133,26 @@ The `callback` function should take four parameters: `error`, `metadata`,
 `image` is an array containing the album art data, or `undefined` if the file
 contains no album art.
 
-The `client_id` property of the `metadata` argument is the `clientId` parameter
-that needs to be passed to [#getUploadSession].
+The `client_id` property of the `metadata` argument is the `clientId`
+parameter that needs to be passed to [#getUploadSession].
 
-Due to the limitations of [https://github.com/audiocogs/mp3.js mp3.js], `error`
-is always `null`. [#readMetadata] can still fail, but unfortunately only by
-throwing an asynchronous (and thus uncatchable) exception.
+Due to the limitations of [https://github.com/audiocogs/mp3.js mp3.js],
+`error` is always `null`. [#readMetadata] can still fail, but unfortunately
+only by throwing an asynchronous (and thus uncatchable) exception.
 
 This function makes no remote procedure calls and can thus be invoked without
 an Internet connection.
 
-In the official music manager, `client_id` is calculated as the MD5 hash of the
-input file sans its metadata. `google-musicmanager.js` uses instead the FNV-1a
-hash of the whole file.
+In the official music manager, `client_id` is calculated as the MD5 hash of
+the input file sans its metadata. `google-musicmanager.js` uses instead the
+FNV-1a hash of the whole file.
 
 = upAuth [method (token, id, name, callback)] =
 
 Registers the client with the given `id` as a
-[https://play.google.com/music/listen#/settings Google Play Music device] under
-the given `name`. The `id` must be registered before it can be used in any of
-the other functions.
+[https://play.google.com/music/listen#/settings Google Play Music device]
+under the given `name`. The `id` must be registered before it can be used in
+any of the other functions.
 
 The error value is an object with a property `auth_status`, which contains one
 of the following error codes:
@@ -194,10 +194,10 @@ Uploads an array `metadatas` of song metadata objects (as returned by
 The members of the `signed_challenge_info` array represent song sample requests;
 see [#uploadSamples] for how to handle them.
 
-In the members of the `track_sample_response` array, `client_track_id` is simply
-the `client_id` property of a metadata object round-tripped, and
-`server_track_id` is the `serverId` parameter that [#getUploadSession] expects.
-`response_code` is one of the following numbers:
+In the members of the `track_sample_response` array, `client_track_id` is
+simply the `client_id` property of a metadata object round-tripped, and
+`server_track_id` is the `serverId` parameter that [#getUploadSession]
+expects. `response_code` is one of the following numbers:
 {{{
 1	MATCHED
 2	UPLOAD_REQUESTED
@@ -210,23 +210,23 @@ the `client_id` property of a metadata object round-tripped, and
 9	REJECT_STORE_TRACK_BY_LABEL
 10	REJECT_DRM_TRACK
 }}}
-A valid `server_track_id` is returned only if `response_code === 2`. The most common
-error condition is `ALREADY_EXISTS`, which is returned if a file with the same
-`client_track_id` has been uploaded already.
+A valid `server_track_id` is returned only if `response_code === 2`. The most
+common error condition is `ALREADY_EXISTS`, which is returned if a file with
+the same `client_track_id` has been uploaded already.
 
 = uploadSamples [method (token, id, samples, callback)] =
 
 Uploads an array of song samples to the Google servers. `samples` is an array
 of objects having the following properties:
 
-`track`: The metadata (as returned by [#readMetadata]) of the song of which this
-object contains a sample.
+`track`: The metadata (as returned by [#readMetadata]) of the song of which
+this object contains a sample.
 
 `sample`: The actual song sample, a string or array of bytes in 128kbps MP3
 format. This may be an empty string if you do not wish to provide a sample.
 
-`signed_challenge_info`: The sample upload request this object is a response to,
-as returned by [#uploadMetadatas].
+`signed_challenge_info`: The sample upload request this object is a response
+to, as returned by [#uploadMetadatas].
 
 Returns an object similar to [#uploadMetadatas], with the exception that
 it has no `signed_challenge_info` property.

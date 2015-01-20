@@ -1,10 +1,10 @@
 #summary Client class reference
 
-The [Client] class provides a high-level interface for uploading songs to Google
-Play. Its methods return instances of the [Operation] class; see its
-documentation for how the return value is to be used. The operations use certain
-functions of the lower-level [protocol] namespace internally; see their
-documentation for possible `error` event values.
+The [Client] class provides a high-level interface for uploading songs to
+Google Play. Its methods return instances of the [Operation] class; see its
+documentation for how the return value is to be used. The operations use
+certain functions of the lower-level [protocol] namespace internally; see
+their documentation for possible `error` event values.
 
 = constructor [method (id, token)] =
 
@@ -14,18 +14,18 @@ Returns a new [Client] instance.
 (near-)unique on Google's side, so pick it reasonably randomly.
 
 `token` is a valid OAuth 2.0 token that is associated with the Google Account
-whose Google Play Music library you intend to manage. One of its scopes must be
-`https://www.googleapis.com/auth/musicmanager`.
+whose Google Play Music library you intend to manage. One of its scopes must
+be `https://www.googleapis.com/auth/musicmanager`.
 
 The arguments can be later accessed and set through the `id` and `token`
 properties of a [Client] instance. Though changing the `id` of a client is
-largely pointless, OAuth tokens have a lifetime of roughly an hour, so updating
-the `token` becomes necessary for long-lived instances.
+largely pointless, OAuth tokens have a lifetime of roughly an hour, so
+updating the `token` becomes necessary for long-lived instances.
 
 = register [method (name)] =
 
-Uses [protocol#upAuth] to register the client under the given `name`. This must
-be done before the [Client] can be used for anything else.
+Uses [protocol#upAuth] to register the client under the given `name`. This
+must be done before the [Client] can be used for anything else.
 
 = upload [method (files)] =
 
@@ -41,7 +41,8 @@ Emitted when the operation starts parsing the metadata of a `file`.
 
 * metadata-end(file, metadata, image): *
 Emitted when the operation is done parsing the metadata of a `file`. See
-[protocol#readMetadata] for the format of the `metadata` and `image` parameters.
+[protocol#readMetadata] for the format of the `metadata` and `image`
+parameters.
 
 * metadata-upload(): *
 Emitted when the operation starts uploading the metadata to Google servers.
